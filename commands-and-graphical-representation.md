@@ -3,17 +3,66 @@
 coming soon
 
 
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **Git Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
 
 
+### 📸 Screenshots
+> Please click the button below to see the screenshot, showing a visualization of the most frequent git commands.  
+>
+> <details>
+> <summary> 📖  open the screenshot </summary>
+> 📸  
+> The picture is my own creation and shows the normal workflow within the most recent snapshot or commit. It shows what is meant by working directory and staging area as well as by tracked and untracked files.  
+> Some of those commands can be applied to only one file by adding the file name or to all of them. `$ git add .`, e.g. applies the command to all files.  
+> Certain commands change their meaning drastically when certain option are added. `$ git reset --hard`, e.g. sets all your files to unmodified, which means all your modifications are lost forever. `$ git checkout -- filename`, e.g. sets your file from modified to unmodified, which means that you loose recent your work on this file.  
+>
+> * ![git commands visualized][1]
+>
+> The next picture is taken from [here][21]. It shows the snapshot- or commit history and the concept of branching and merging. C1 to C6 represent the snapshots taken with the commit command. Or to be more precise, their 40 digit hash value Git uses to name and identify all its snapshots.The arrows are pointers, as we know them from languages like C, so they point to their ancestor snapshot(s) into the past.  
+> At snapshot C0 all began with a `$ git init`.  
+> After snapshot C2, a new branch was made with either `$ git branch branchname` or with `$ git checkout -b branchname`. At creation time, the new branch is just a pointer represented by the orange box named iss53 and pointing to snapshot C2. After that, some modification on the repository took place, and because there is some mechanism in place, that stores these modifications separtly from those on the master branch, the snapshot C3 is stored separately from master branch.  
+> After taking the snapshot C3, the branch was changed again with `$ git checkout master`, some modifications made in the master branch, and the snapshot C4 taken. 
+> After taking snapshot C4, once again the branch was changed and after some more modifications in the iss53 branch the snapshot C5 was taken.  
+> At this point a merge took place, which is a snapshot with two ancestors. As you can see, snapshot C6 point back to C4 and C5. Most of the time that works fine, but sometimes there are merge conflicts, when there are two separate changes made in the same file and the same line, since the two branches split at snapshot C3. Then git askes you to solve this merge conflict and decide which version you would like to take into snapshot C6.  
+> Two other points are importan: First, since a branch is only a file with a 40 digit number, you can leave it or delete it with `$ branch -d branchname`. Second, whenever you change a branch you will either have to commit your current work in the old branch, or you can stash it.  
+>
+> * ![git history of snapshots and branches][2]
+>
+>
+> The next image was taken from [here][23]. It shows and discusses the same concepts in more detail.  
+> In case I want to go back in history and access an old snapshots `$ git checkout C1` or an old file from an old snapshot `$ git checkout C1 filename` works fine. Instead of C1 or C2 the first few numbers of the 40 digit hash value (SHA 1) can be used or HEAD, HEAD^, HEAD^^ with HEAD meaning last commit and HEAD^ the commit before last.  
+>
+> * ![git history of snapshots and branches in detail][3]
+>
+> The image below is from the same source. It shows how to compare different versions with diff command. I very often use `$ git diff HEAD` which shows me the not yet commited or staged changes and `$ git diff --cached HEAD` to show the not yet commited but already staged changes in the whole repository. In order to see the differences between my current local work and the last remote commit, two commands are necessary. First `$ git fetch origin` and then `$ git diff master origin/master`. With local branch master and remote branch origin/master. And to compaire my work with the last pull from remote GitHub, which may contain several commits the commands `$ git diff HEAD@{1}` or `$ git diff HEAD@{1} filename` work fine.  
+>
+> * ![git diff to see changes][4]
+>
+> 📸
+>
+> </details>
 
 
-
-
-
+### 🌎 Links
+> Please click the button below if you would like to navigate to other pages of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Git Code: Gitignore Template to download][701]  
+> [Git Wiki: Home][702]  
+> [Git Wiki: Gitignore Template][703]  
+>
+> 🌎 
+> </details>
 
 
 ### 💻 About me
-> My name is Roland Benz, I live in Zurich , Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
+> My name is Roland Benz, I live in Zurich, Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
 >
 > <details>
 > <summary> 📖 please click me ... </summary>
@@ -78,6 +127,14 @@ qoolixiloop, 23. Nov. 2018
 
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
+
+[1]: pictures/git_commands_visualized_1.png
+[2]: pictures/git_history_of_snapshots_and_branches.png
+[3]: pictures/git_history_of_snapshots_and_branches_detailed.png
+[4]: pictures/git_diff.png
+[20]: https://carbon.now.sh
+[21]: https://git-scm.com/book/en/v2
+[22]: https://https://my.oschina.net/donngchao/blog/539567
 
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
