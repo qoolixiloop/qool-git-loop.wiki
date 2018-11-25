@@ -9,37 +9,79 @@ coming soon
 > :sparkles:
 
 
-### 📸 Screenshots
+### ⏳ TL;DR 
+> Git is a tremendously useful version control system that can be used for any kind of documents not just for software related projects. But unlike all the other version control system it does things differently on a concepual level and it has its very own terminology. 
+> The next section visualizes the main concepts and discusses those commands, which are used during the day in a normal workflow. Git can more, much more, but that covers about 99% of what I normally use. 
+
+
+### 📸 Screenshots and Discussions of the most important Commands and Concepts
 > Please click the button below to see the screenshot, showing a visualization of the most frequent git commands.  
 >
 > <details>
 > <summary> 📖  open the screenshot </summary>
 > 📸  
-> The picture is my own creation and shows the normal workflow within the most recent snapshot or commit. It shows what is meant by working directory and staging area as well as by tracked and untracked files.  
-> Some of those commands can be applied to only one file by adding the file name or to all of them. `$ git add .`, e.g. applies the command to all files.  
-> Certain commands change their meaning drastically when certain option are added. `$ git reset --hard`, e.g. sets all your files to unmodified, which means all your modifications are lost forever. `$ git checkout -- filename`, e.g. sets your file from modified to unmodified, which means that you loose recent your work on this file.  
 >
-> * ![git commands visualized][1]
+> #### Terminology and the Basic Workflow
 >
-> The next picture is taken from [here][21]. It shows the snapshot- or commit history and the concept of branching and merging. C1 to C6 represent the snapshots taken with the commit command. Or to be more precise, their 40 digit hash value Git uses to name and identify all its snapshots.The arrows are pointers, as we know them from languages like C, so they point to their ancestor snapshot(s) into the past.  
-> At snapshot C0 all began with a `$ git init`.  
-> After snapshot C2, a new branch was made with either `$ git branch branchname` or with `$ git checkout -b branchname`. At creation time, the new branch is just a pointer represented by the orange box named iss53 and pointing to snapshot C2. After that, some modification on the repository took place, and because there is some mechanism in place, that stores these modifications separtly from those on the master branch, the snapshot C3 is stored separately from master branch.  
-> After taking the snapshot C3, the branch was changed again with `$ git checkout master`, some modifications made in the master branch, and the snapshot C4 taken. 
-> After taking snapshot C4, once again the branch was changed and after some more modifications in the iss53 branch the snapshot C5 was taken.  
-> At this point a merge took place, which is a snapshot with two ancestors. As you can see, snapshot C6 point back to C4 and C5. Most of the time that works fine, but sometimes there are merge conflicts, when there are two separate changes made in the same file and the same line, since the two branches split at snapshot C3. Then git askes you to solve this merge conflict and decide which version you would like to take into snapshot C6.  
-> Two other points are importan: First, since a branch is only a file with a 40 digit number, you can leave it or delete it with `$ branch -d branchname`. Second, whenever you change a branch you will either have to commit your current work in the old branch, or you can stash it.  
->
-> * ![git history of snapshots and branches][2]
+> <details>
+> <summary> 📖  click to read about terminology and basic workflow </summary>
+> 📸  
 >
 >
-> The next image was taken from [here][23]. It shows and discusses the same concepts in more detail.  
-> In case I want to go back in history and access an old snapshots `$ git checkout C1` or an old file from an old snapshot `$ git checkout C1 filename` works fine. Instead of C1 or C2 the first few numbers of the 40 digit hash value (SHA 1) can be used or HEAD, HEAD^, HEAD^^ with HEAD meaning last commit and HEAD^ the commit before last.  
+> The image below is my own creation and shows the normal workflow within the most recent snapshot or commit as well as the fact, that the next commit can either come from a local or from a remote repository. Furthermore, it sheds some light on what is meant by **working directory** and **staging area** as well as by **tracked- and untracked files**.  
+> Some of those commands can be applied to only one file by adding the file name or to all of them. `$ git add filename`, e.g. applies the command to only one file and `$ git all .` applies the command to all files.  
+> Certain commands also change their meaning drastically, when certain option are added. `$ git reset --hard`, e.g. sets all files to unmodified, which means, the state of the last snapshot is restored and all modifications are lost forever. And `$ git checkout -- filename`, e.g. sets thebfile from modified to unmodified, which means that the recent work on this file is lost.  
 >
-> * ![git history of snapshots and branches in detail][3]
+> ![git commands visualized][1]
 >
-> The image below is from the same source. It shows how to compare different versions with diff command. I very often use `$ git diff HEAD` which shows me the not yet commited or staged changes and `$ git diff --cached HEAD` to show the not yet commited but already staged changes in the whole repository. In order to see the differences between my current local work and the last remote commit, two commands are necessary. First `$ git fetch origin` and then `$ git diff master origin/master`. With local branch master and remote branch origin/master. And to compaire my work with the last pull from remote GitHub, which may contain several commits the commands `$ git diff HEAD@{1}` or `$ git diff HEAD@{1} filename` work fine.  
+> 📸  
+> </details>
+>
+> #### Commit- or Snapshots History and Branches
+>
+> <details>
+> <summary> 📖  click to read about commits and branches </summary>
+> 📸  
+>
+> The next picture is taken from the book fo the [offical Git webpage][21]. It shows the snapshot- or commit history and the concept of branching and merging. C1 to C6 represent the snapshots taken with the commit command. Or to be more precise, their 40 digit SHA1 hash value Git uses to name and identify all its snapshots. The arrows are pointers, as we know them from languages like C, and they point to the memory adress of their ancestor snapshot(s).  
+> At snapshot C0 Git was initialized with a `$ git init`, and then a snapshot C1 was added.  
+> After snapshot C2, a new branch was created, either with `$ git branch branchname` or with `$ git checkout -b branchname`. At creation time, a new branch is just a pointer represented by the orange box named iss53 and pointing to snapshot C2. 
+Then some modification on the repository took place, and because there is some mechanism in place, that stores these modifications separtly from those on the master branch, the snapshot C3 is stored separately from the master branch.  
+> After creating the snapshot C3, the branch was changed again with `$ git checkout master`, some modifications made in the master branch, and the snapshot C4 added. 
+> After creating snapshot C4, the branch was changed again and after some more modifications in the iss53 branch the snapshot C5 added.  
+> At this point a merge took place, which is a snapshot with two ancestors. As can be seen, the snapshot C6 point back to C4 and C5. Most of the time that works fine, but sometimes there are merge conflicts, when there are two separate changes made in the same file and the same line, since the two branches split at snapshot C3. In those cases Git does not try to make a guess, to solve this merge conflict, but asks a human to decide, which version should be taken into snapshot C6.  
+> Two other points are important to mention: First, because a branch is usually not much more than a file with a 40 digit number, it can be deleted with `$ branch -d branchname` or not, it does not matter. Second, whenever one tries to change a branch, the current work must either be commited or stashed within the current branch. Otherwise Git will either complain or in rare cases, take some changes into the new branch.  
+>
+> ![git history of snapshots and branches][2]
+>
+> 📸  
+> </details>
+>
+> #### Access old Files or Snapshots.
+>
+> <details>
+> <summary> 📖  click to read about accessing old files or snapshots </summary>
+> 📸  
+>
+> The next image was taken from [here][23]. It shows and discusses the same concepts in more detail. In case one wants to go back in history and access an old snapshot `$ git checkout C1` is the commandneeded and for an old file from an old snapshot `$ git checkout C1 filename` works fine. C1 and C2 are just placeholders: either the first few digits of the 40 digit hash value must be used or HEAD, HEAD^, HEAD^^, with HEAD meaning the last commit and HEAD^ the commit before last.  
+>
+> ![git history of snapshots and branches in detail][3]
+>
+> 📸  
+> </details>
+>
+> #### Comparing current work with old states
+>
+> <details>
+> <summary> 📖  click to read about comparing current work with old states </summary>
+> 📸  
+>
+> The image below is from the same source. It shows how to compare different versions with the git diff command. This command is very useful, e.g. `$ git diff HEAD` shows all the not yet commited or staged changes for all files line by line and `$ git diff --cached HEAD` shows all the not yet commited but already staged changes line by line. In order to see the differences between the current local work and the last remote commit, two commands are necessary. First `$ git fetch origin` and then `$ git diff master origin/master`. With local branch master and remote branch origin/master. And to compaire local work with the last pull from the remote repository, which may contain several commits, the commands `$ git diff HEAD@{1}` or `$ git diff HEAD@{1} filename` can be used.  
 >
 > * ![git diff to see changes][4]
+>
+> 📸  
+> </details>
 >
 > 📸
 >
