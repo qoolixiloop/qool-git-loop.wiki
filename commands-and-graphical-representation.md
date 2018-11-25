@@ -70,7 +70,7 @@ Then some modification on the repository took place, and because there is some m
 > 📸  
 > </details>
 >
-> #### Comparing current work with old states
+> #### Comparing current Work with old States
 >
 > <details>
 > <summary> 📖  click to read about comparing current work with old states </summary>

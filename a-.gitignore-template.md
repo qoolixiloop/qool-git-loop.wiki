@@ -1,16 +1,15 @@
 <h1 align="center"> qool-git-loop.wiki </h1>
 <h2 align="center"> 'GIT' Version-Control-System's .gitignore template </h2>
-coming soon
 
 
 ### 💖 Welcome Dear Friend!  
-> You are visiting the qoolixiloop **Tmux Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> You are visiting the qoolixiloop **Git Wiki**. Please read on, if you like to find out, how you can profit from it.  
 > Enjoy!  
 > :sparkles:
 
 
 ### 📸 Screenshots
-> Please click the button below to see the screenshot, showing... The picture was created with a Vim Plugin sending my code to [Carbon.Now.Sh][20].
+> Please click the button below to see the screenshot, showing my **gitignore template**. The image was created with a Vim Plugin sending the text to [Carbon.Now.Sh][20].
 >
 > <details>
 > <summary> 📖  open the screenshot </summary>
@@ -106,7 +105,7 @@ qoolixiloop, 24. Nov. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
-[1]: pictures/gitignore_template.png
+[1]: pictures/gitignore_template_CarbonNowSh.png
 [20]: https://carbon.now.sh
 
 
