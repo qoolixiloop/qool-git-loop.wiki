@@ -1,6 +1,5 @@
 <h1 align="center"> qool-git-loop.wiki </h1>
 <h2 align="center"> 'GIT' Version-Control-System Commands visualized </h2>
-coming soon
 
 
 ### 💖 Welcome Dear Friend!  

@@ -16,7 +16,7 @@
 >
 > 📸
 >
-> * ![gitignore template][1]
+> ![gitignore template][1]
 >
 > 📸
 >
